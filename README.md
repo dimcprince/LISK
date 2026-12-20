@@ -23,6 +23,12 @@ npm run dev
 npm run build
 ```
 
+## GitHub Pages
+
+The production build uses the `/LISK/` base path and hash routing so the app works at `https://dimcprince.github.io/LISK/`.
+
+`.github/workflows/pages.yml` builds and deploys the app on pushes to `main` and manual workflow dispatches. In repository **Settings → Pages**, set **Build and deployment → Source** to **GitHub Actions**.
+
 ## Project structure
 
 - `src/data/mockData.ts` — all mock data (garments, options, currencies, measurement ranges, stages)
