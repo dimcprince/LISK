@@ -1,5 +1,31 @@
 # LISK — Premium Custom Menswear
 
-Clickable web prototype for LISK premium custom menswear (React + TypeScript + Tailwind CSS, mock data in local state/localStorage).
+A clickable, mobile-first web prototype for LISK premium custom menswear. Built with React, TypeScript, Tailwind CSS and Vite. All data is mocked — state lives in React context and `localStorage`. No backend, no real authentication, no real payments.
 
-The prototype lives on the `vibe/` task branch; this `main` branch will hold the final prototype.
+## Screens
+
+1. **Catalogue** — browse garments with search, category filters, and a currency switcher (NGN / USD / GBP / EUR).
+2. **Garment Customizer** — fabric, colour, lapel, pockets, vents, buttons, lining, monogram, tailor notes, and a mock reference photo upload. Save designs as drafts.
+3. **Guided Measurements** — cm/inches toggle with conversion, per-field guides, out-of-range warnings (flagged for tailor review), fit preference, occasion date, delivery details, and quantity.
+4. **Cart & Checkout** — full order summary, Pay in Full vs 50% deposit, and a mock payment that generates a demo receipt.
+5. **Order Tracker** — five stages from Order Confirmed to Dispatched & Delivered, with Confirm Fit / Request Adjustment actions and a demo stage-advance control.
+
+## Development
+
+```bash
+npm install
+npm run dev
+```
+
+## Production build
+
+```bash
+npm run build
+```
+
+## Project structure
+
+- `src/data/mockData.ts` — all mock data (garments, options, currencies, measurement ranges, stages)
+- `src/store/AppContext.tsx` — global state with `localStorage` persistence
+- `src/pages/` — the five screens
+- `src/components/` — layout, currency switcher, stage tracker
