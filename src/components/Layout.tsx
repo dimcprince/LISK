@@ -22,6 +22,9 @@ export default function Layout() {
             <NavLink to="/" className={navClass}>
               Collection
             </NavLink>
+            <NavLink to="/measurements" className={navClass}>
+              Measurements
+            </NavLink>
             <NavLink to="/orders" className={navClass}>
               Orders{orders.length > 0 ? ` (${orders.length})` : ''}
             </NavLink>
@@ -38,6 +41,9 @@ export default function Layout() {
       <nav className="fixed inset-x-0 bottom-0 z-20 flex justify-around border-t border-line bg-white py-3 md:hidden">
         <NavLink to="/" className={navClass}>
           Collection
+        </NavLink>
+        <NavLink to="/measurements" className={navClass}>
+          Measure
         </NavLink>
         <NavLink to="/orders" className={navClass}>
           Orders

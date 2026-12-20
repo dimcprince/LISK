@@ -1,14 +1,30 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { DELIVERY_COUNTRIES, FIT_PREFERENCES, MEASUREMENT_FIELDS } from '../data/mockData';
+import { useNavigate } from 'react-router-dom';
+import { DELIVERY_COUNTRIES, FIT_PREFERENCES, GARMENTS, MEASUREMENT_FIELDS, OPTION_GROUPS } from '../data/mockData';
 import { useApp } from '../store/AppContext';
-import type { FitPreference, MeasurementKey, MeasurementUnit } from '../types';
+import type { DesignDraft, FitPreference, MeasurementKey, MeasurementUnit, OptionKey } from '../types';
 
 const CM_PER_INCH = 2.54;
 
+function createDefaultDesign(garmentId: string): DesignDraft {
+  const selections = {} as Record<OptionKey, string>;
+  OPTION_GROUPS.forEach((group) => {
+    selections[group.key] = group.options[0].id;
+  });
+  return {
+    garmentId,
+    selections,
+    monogram: '',
+    notes: '',
+    referencePhotoName: '',
+    savedAt: Date.now(),
+  };
+}
+
 export default function Measurements() {
-  const { activeDesign, setActiveMeasurements } = useApp();
+  const { activeDesign, setActiveDesign, setActiveMeasurements } = useApp();
   const navigate = useNavigate();
+  const [garmentId, setGarmentId] = useState(activeDesign?.garmentId ?? GARMENTS[0].id);
   const [unit, setUnit] = useState<MeasurementUnit>('cm');
   const [values, setValues] = useState<Record<MeasurementKey, string>>({
     chest: '',
@@ -25,17 +41,6 @@ export default function Measurements() {
   const [address, setAddress] = useState('');
   const [quantity, setQuantity] = useState(1);
   const [error, setError] = useState('');
-
-  if (!activeDesign) {
-    return (
-      <div className="card mx-auto max-w-lg p-8 text-center">
-        <p className="text-sm text-ink/60">Start by customising a garment first.</p>
-        <Link to="/" className="btn-primary mt-4">
-          Browse the collection
-        </Link>
-      </div>
-    );
-  }
 
   const toCm = (v: string): number | null => {
     const n = parseFloat(v);
@@ -86,6 +91,9 @@ export default function Measurements() {
     MEASUREMENT_FIELDS.forEach((f) => {
       profileValues[f.key] = parseFloat(values[f.key]);
     });
+    if (!activeDesign) {
+      setActiveDesign(createDefaultDesign(garmentId));
+    }
     setActiveMeasurements({
       unit,
       values: profileValues,
@@ -103,9 +111,35 @@ export default function Measurements() {
     <div className="mx-auto max-w-3xl">
       <p className="text-xs font-semibold uppercase tracking-[0.2em] text-bronze">Guided measurements</p>
       <h1 className="mt-1 font-serif text-3xl font-semibold">Measurements & Order Scope</h1>
-      <p className="mt-2 text-sm text-ink/50">
-        Designing: <span className="font-medium text-ink">{activeDesign.garmentId}</span>
-      </p>
+      {activeDesign ? (
+        <p className="mt-2 text-sm text-ink/50">
+          Designing:{' '}
+          <span className="font-medium text-ink">
+            {GARMENTS.find((g) => g.id === activeDesign.garmentId)?.name ?? activeDesign.garmentId}
+          </span>
+        </p>
+      ) : (
+        <div className="card mt-4 p-4">
+          <label className="label" htmlFor="garment">
+            Garment for this order
+          </label>
+          <select
+            id="garment"
+            className="input"
+            value={garmentId}
+            onChange={(e) => setGarmentId(e.target.value)}
+          >
+            {GARMENTS.map((g) => (
+              <option key={g.id} value={g.id}>
+                {g.name}
+              </option>
+            ))}
+          </select>
+          <p className="mt-2 text-xs text-ink/50">
+            We’ll use the default design options for this garment.
+          </p>
+        </div>
+      )}
 
       <div className="mt-5">
         <div className="inline-flex rounded-full border border-line bg-white p-1">
